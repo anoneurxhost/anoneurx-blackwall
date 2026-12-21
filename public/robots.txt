@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /auth
+Disallow: /login
+Disallow: /signup
+
+Sitemap: https://blackwall.anoneurx.com/sitemap.xml
