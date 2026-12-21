@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   CheckCircle2,
   ChevronRight,
-  ExternalLink,
   MemoryStick,
   HardDrive,
   Cpu,
@@ -141,14 +140,12 @@ const BlackwallInstall = () => (
             >
               <Download className="h-4 w-4" /> Download Black Wall OS
             </Link>
-            <a
-              href="https://docs.anoneurx.com/blackwall/install"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/docs/blackwall"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold transition"
             >
-              <BookOpen className="h-4 w-4" /> Full Docs <ExternalLink className="h-3 w-3 opacity-60" />
-            </a>
+              <BookOpen className="h-4 w-4" /> Full Docs
+            </Link>
           </div>
         </motion.div>
 
