@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { 
-  Shield, Zap, Sparkles, Code2, Gamepad2, Lock, Rocket, 
+  Shield, Zap, Sparkles, Code2, Gamepad2, Rocket, 
   Cpu, RefreshCw, Terminal, Download, ArrowRight, ChevronRight, 
   HardDrive
 } from "lucide-react";
@@ -38,7 +38,7 @@ const Blackwall = () => {
               transition={{ duration: 0.35 }}
             >
               <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 text-[10px] font-bold uppercase tracking-widest mb-6">
-                <Shield className="h-3 w-3 mr-1.5" /> Black Wall OS v4.2
+                <Shield className="h-3 w-3 mr-1.5" /> Black Wall OS
               </Badge>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-brand tracking-tight mb-6 leading-tight">
                 Privacy-first <br />
@@ -61,10 +61,6 @@ const Blackwall = () => {
                     Showcase
                   </Button>
                 </Link>
-              </div>
-              <div className="mt-8 flex items-center gap-6 text-[10px] uppercase tracking-widest text-gray-500 font-bold">
-                 <span className="flex items-center gap-2"><Lock className="w-3 h-3" /> FIPS 140-2</span>
-                 <span className="flex items-center gap-2"><Sparkles className="w-3 h-3" /> 124K Assets</span>
               </div>
             </motion.div>
 

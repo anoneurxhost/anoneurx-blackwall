@@ -16,7 +16,9 @@ const requirements = [
   { icon: Globe, label: "Network", value: "Optional, online updates" },
 ];
 
-const checksum = "9f2a4c8e1b7d3f6a5e2c4b8d9f1a3c5e7b2d4f6a8c1e3b5d7f9a2c4e6b8d1f3a";
+/** Fill in both when the ISO is uploaded: the file's address and the output of `sha256sum file.iso`. */
+const isoUrl = "";
+const checksum = "";
 
 const BlackwallDownload = () => {
   const [copied, setCopied] = useState(false);
@@ -32,7 +34,7 @@ const BlackwallDownload = () => {
             <span className="text-[10px] uppercase tracking-[0.3em] text-blue-400">Download</span>
             <h1 className="mt-3 text-4xl sm:text-5xl font-bold">Get Black Wall OS</h1>
             <p className="mt-4 text-sm text-slate-500 max-w-lg mx-auto">
-              Free forever. Verified releases. Lightning-fast mirrors worldwide.
+              The ISO and its checksum will be published here together.
             </p>
           </motion.div>
 
@@ -44,7 +46,7 @@ const BlackwallDownload = () => {
             className="relative overflow-hidden rounded-xl border border-blue-500/20 bg-gradient-to-br from-blue-600/10 to-transparent backdrop-blur-2xl p-8 md:p-10 mb-8"
           >
             <div className="absolute top-6 right-6 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 text-[10px] uppercase tracking-widest">
-              Latest Stable
+              {isoUrl ? "Latest Stable" : "Coming Soon"}
             </div>
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
@@ -56,11 +58,17 @@ const BlackwallDownload = () => {
                   64-bit ISO image, ~1.2 GB. Compatible with most modern desktop and laptop systems.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <button disabled className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600/50 text-white/70 text-sm font-semibold cursor-not-allowed transition-all">
-                    Coming Soon
-                  </button>
+                  {isoUrl ? (
+                    <a href={isoUrl} className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-all">
+                      <Download className="h-4 w-4" /> Download ISO
+                    </a>
+                  ) : (
+                    <button disabled className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600/50 text-white/70 text-sm font-semibold cursor-not-allowed transition-all">
+                      Coming Soon
+                    </button>
+                  )}
                   <button onClick={() => setShowSocialOverlay(true)} className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/20 bg-white/5 text-white text-sm font-semibold hover:bg-white/10 transition-all">
-                    To Stay Update Follow Us!
+                    Follow for updates
                   </button>
                 </div>
               </div>
@@ -69,11 +77,11 @@ const BlackwallDownload = () => {
                   <span className="text-[10px] uppercase tracking-widest text-slate-500 flex items-center gap-2">
                     <ShieldCheck className="h-3 w-3 text-emerald-400" /> SHA256 Checksum
                   </span>
-                  <button onClick={copy} className="text-slate-400 hover:text-white">
+                  <button onClick={copy} disabled={!checksum} aria-label="Copy checksum" className="text-slate-400 hover:text-white disabled:opacity-30">
                     {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
                 </div>
-                <code className="block text-[10px] font-mono text-blue-300/80 break-all leading-relaxed">{checksum}</code>
+                <code className="block text-[10px] font-mono text-blue-300/80 break-all leading-relaxed">{checksum || "Published with the ISO"}</code>
               </div>
             </div>
           </motion.div>

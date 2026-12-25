@@ -20,7 +20,7 @@ const groups: { category: string; items: { q: string; a: string }[] }[] = [
       { q: "Can I dual boot?", a: "Absolutely. Black Wall plays nicely with existing Windows, macOS and Linux installs. The installer guides you through partitioning and bootloader setup." },
       { q: "What are the system requirements?", a: "4 GB RAM minimum (8 GB recommended), 20 GB free disk space, and a 64-bit x86_64 or ARM64 CPU." },
       { q: "Can I run it in a virtual machine?", a: "Yes — VirtualBox, VMware, QEMU, and UTM are all officially supported with pre-built VM images." },
-      { q: "How do I verify my download?", a: "Each ISO ships with a SHA256 checksum and a GPG signature. The download page shows the expected hash." },
+      { q: "How do I verify my download?", a: "Compare the SHA256 checksum of your file with the one on the download page. It is published together with the ISO." },
     ],
   },
   {
@@ -29,7 +29,7 @@ const groups: { category: string; items: { q: string; a: string }[] }[] = [
       { q: "Is it secure?", a: "Security is the founding principle. Memory-safe Rust kernel, capability-based sandboxing for every app, signed atomic updates and zero telemetry by default." },
       { q: "Does Black Wall collect data?", a: "No. There is zero telemetry. Optional crash reports are opt-in and fully anonymized." },
       { q: "How does the sandbox work?", a: "Every app runs inside a capability container. Apps must explicitly request access to files, the network, the camera, etc. — no surprise permissions." },
-      { q: "Is the source code auditable?", a: "Yes — the entire OS is open source on GitHub under MIT. Independent security audits are published twice a year." },
+      { q: "Is the source code auditable?", a: "Yes — the entire OS is open source on GitHub under MIT." },
     ],
   },
   {
@@ -45,9 +45,9 @@ const groups: { category: string; items: { q: string; a: string }[] }[] = [
     category: "Updates & Support",
     items: [
       { q: "How do updates work?", a: "Updates are atomic and signed via our blockchain identity layer. You can roll back any update with one click if something breaks." },
-      { q: "How can I get help?", a: "Join our Discord, post on the community forum, or open an issue on GitHub. Critical security issues should be reported via security@blackwall.os." },
+      { q: "How can I get help?", a: "Open an issue on GitHub or write to connect@anoneurx.com, including for security issues." },
       { q: "Will my apps keep working after updates?", a: "Yes. Black Wall guarantees binary compatibility within a major version. Major upgrades are seamless and reversible." },
-      { q: "Is there commercial support?", a: "Yes — enterprise support contracts with SLA-backed response times are available through Anoneurx." },
+      { q: "Is there commercial support?", a: "Not yet. Write to connect@anoneurx.com if your organization is interested." },
     ],
   },
 ];
